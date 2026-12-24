@@ -6,20 +6,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hashtool"
-version = "1!0.0.1798070700"
+version = "1!0.0.1798137928"
 description = "common hash functions"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
 ]
 dependencies = [
     "advisory-lock @ git+https://github.com/jakeogh/advisory-lock@33c88424546eb16ab6a88e2df3681b9bde84cda5",
-    "asserttool @ git+https://github.com/jakeogh/asserttool@4bd23a06c2161e488415acde89c29537e6720cc1",
+    "asserttool @ git+https://github.com/jakeogh/asserttool@bfde02dad9bc7f1423b70febf80c2f1780a20624",
     "attrs",
     "click-auto-help @ git+https://github.com/jakeogh/click-auto-help@3bddf633cb62ada70968ac16aea5a6c484e6459b",
     "clicktool @ git+https://github.com/jakeogh/clicktool@826ffb53efd23d11f5b1a6fc366d5c0889220019",
     "eprint @ git+https://github.com/jakeogh/eprint@6ee1deca0c24b684eb5093247d6bd22e11f1b057",
     "globalverbose @ git+https://github.com/jakeogh/globalverbose@ed36633a3208520a523e528e9371988fc33ffea3",
-    "mptool @ git+https://github.com/jakeogh/mptool@49db67178bc07c5664b20d9d0313746af08b039c",
+    "mptool @ git+https://github.com/jakeogh/mptool@70055ad8438b4d3122ff5462147c158393499cf3",
     "unmp @ git+https://github.com/jakeogh/unmp@d146de4e0c34cdf829a22455eae429cf43251d84",
     "hs @ git+https://github.com/jakeogh/hs@38f44d64cc8d12c41c5e6b470c3313a7a37c6f57",
 ]
