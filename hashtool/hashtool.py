@@ -157,33 +157,20 @@ def hash_file(
     """Hash a file and return digest bytes."""
     path = Path(path).expanduser()
     fd = os.open(path, os.O_RDONLY)
-
-    try:
-        with os.fdopen(fd, "rb") as fh:
-            digest = hash_readable(
-                fh,
-                algorithm,
-                block_size,
-                tmp,
-            )
-            os.posix_fadvise(
-                fd,
-                0,
-                0,
-                os.POSIX_FADV_DONTNEED,
-            )
-        return digest
-    except Exception:
-        try:
-            os.posix_fadvise(
-                fd,
-                0,
-                0,
-                os.POSIX_FADV_DONTNEED,
-            )
-        except:
-            pass
-        raise
+    with os.fdopen(fd, "rb") as fh:
+        digest = hash_readable(
+            fh,
+            algorithm,
+            block_size,
+            tmp,
+        )
+        os.posix_fadvise(
+            fd,
+            0,
+            0,
+            os.POSIX_FADV_DONTNEED,
+        )
+    return digest
 
 
 def multi_hash_file(
@@ -196,29 +183,16 @@ def multi_hash_file(
     hashers = {alg: hashlib.new(alg) for alg in algorithms}
 
     fd = os.open(path, os.O_RDONLY)
-    try:
-        with os.fdopen(fd, "rb") as fh:
-            while chunk := fh.read(block_size):
-                for hasher in hashers.values():
-                    hasher.update(chunk)
+    with os.fdopen(fd, "rb") as fh:
+        while chunk := fh.read(block_size):
+            for hasher in hashers.values():
+                hasher.update(chunk)
         os.posix_fadvise(
             fd,
             0,
             0,
             os.POSIX_FADV_DONTNEED,
         )
-    except Exception:
-        try:
-            os.posix_fadvise(
-                fd,
-                0,
-                0,
-                os.POSIX_FADV_DONTNEED,
-            )
-            os.close(fd)
-        except:
-            pass
-        raise
 
     return {alg: hasher.digest() for alg, hasher in hashers.items()}
 
