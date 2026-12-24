@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hashtool"
-version = "1!0.0.1798150961"
+version = "1!0.0.1798150987"
 description = "common hash functions"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
@@ -18,7 +18,7 @@ dependencies = [
     "click-auto-help @ git+https://github.com/jakeogh/click-auto-help@8457eb865adf1a487c345f91b218503394eeae08",
     "clicktool @ git+https://github.com/jakeogh/clicktool@175e3d4e9621c10d2077ca3ee61fc495edcddcbb",
     "eprint @ git+https://github.com/jakeogh/eprint@9bab85ad76591b2d491a08b29b6b541918bb5453",
-    "globalverbose @ git+https://github.com/jakeogh/globalverbose@ed36633a3208520a523e528e9371988fc33ffea3",
+    "globalverbose @ git+https://github.com/jakeogh/globalverbose@983c42429ba7871e3f4990e988e90bc88aec738f",
     "mptool @ git+https://github.com/jakeogh/mptool@de9c337dd1d4137ef5a212ed437b22fbaac53dc3",
     "unmp @ git+https://github.com/jakeogh/unmp@490ce665713946c91f323aa8edd1457e69b4dfec",
     "hs @ git+https://github.com/jakeogh/hs@38f44d64cc8d12c41c5e6b470c3313a7a37c6f57",
